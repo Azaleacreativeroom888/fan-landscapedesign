@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Landscape Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lime:#a9d83a;
+  --lime-deep:#6fa31d;
+  --sky:#8fd6f2;
+  --sky-pale:#e6f6fc;
+  --white:#ffffff;
+  --ink:#27421a;
+  --ink-soft:#4f6b3f;
+  --error:#b3364a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  color:var(--ink);background:var(--white);line-height:1.9;
+}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(6px);
+  border-bottom:3px solid var(--lime);
+}
+.bar{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:1.2rem;text-decoration:none;letter-spacing:.04em}
+.logo span{color:var(--lime-deep)}
+nav ul{list-style:none;display:flex;gap:6px;flex-wrap:wrap}
+nav a{display:block;padding:6px 16px;border-radius:999px;text-decoration:none;font-weight:500;font-size:.95rem;transition:background .2s}
+nav a:hover{background:var(--sky-pale)}
+nav a[aria-current="page"]{background:var(--lime)}
+
+.title{
+  background:linear-gradient(180deg,var(--sky) 0%,var(--sky-pale) 100%);
+  padding:48px 20px 40px;text-align:center;
+}
+.title h1{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:700;letter-spacing:.05em}
+.title p{margin-top:8px}
+
+main{max-width:900px;margin:0 auto;padding:16px 20px 64px}
+section{padding-top:44px}
+h2{font-size:1.4rem;font-weight:700;display:inline-block;padding-bottom:4px;border-bottom:6px solid var(--lime)}
+.sky h2{border-bottom-color:var(--sky)}
+.text{margin-top:18px;max-width:38em}
+
+/* link cards */
+.links{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{
+  display:flex;align-items:center;gap:14px;text-decoration:none;
+  background:var(--white);border:3px solid var(--lime);border-radius:22px 6px 22px 6px;
+  padding:14px 16px;transition:transform .2s,box-shadow .2s;
+}
+.sky .card{border-color:var(--sky);border-radius:6px 22px 6px 22px}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(111,163,29,.18)}
+.icon{
+  flex-shrink:0;width:46px;height:46px;display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;background:var(--sky-pale);border-radius:50%;
+}
+.card b{display:block;font-size:1rem;line-height:1.5}
+.card small{display:block;font-size:.82rem;color:var(--ink-soft);line-height:1.5}
+.arrow{margin-left:auto;font-size:1.3rem;color:var(--lime-deep)}
+
+/* form */
+.form{margin-top:22px;background:var(--sky-pale);border-radius:24px;padding:28px}
+.form .intro{margin-bottom:20px}
+.field{margin-bottom:18px}
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+.req{color:var(--error)}
+input,textarea{
+  width:100%;font:inherit;color:var(--ink);background:var(--white);
+  border:3px solid var(--lime);border-radius:14px;padding:10px 14px;
+}
+textarea{min-height:150px;resize:vertical}
+.err{display:block;font-size:.85rem;color:var(--error);margin-top:4px}
+button.send{
+  font:inherit;font-weight:700;color:var(--ink);background:var(--lime);
+  border:none;border-radius:999px;padding:12px 32px;cursor:pointer;transition:transform .2s;
+}
+button.send:hover{transform:translateY(-2px)}
+button.send:disabled{opacity:.5;cursor:not-allowed}
+.ok{background:var(--white);border:3px solid var(--lime);border-radius:14px;padding:14px 18px;margin-bottom:18px;text-align:center;font-weight:700}
+.ng{background:var(--white);border:3px solid var(--error);color:var(--error);border-radius:14px;padding:12px 16px;margin-bottom:16px}
+
+.back{display:inline-block;margin-top:36px;padding:8px 20px;border:3px solid var(--lime);border-radius:999px;text-decoration:none;font-weight:500;transition:background .2s}
+.back:hover{background:var(--lime)}
+
+footer{background:var(--lime);padding:28px 20px;text-align:center;font-size:.85rem}
+footer p{max-width:800px;margin:0 auto 6px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html">Landscape <span>Notes</span></a>
+    <nav aria-label="メインメニュー">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="title">
+  <h1>About</h1>
+  <p>このサイトと、リンク・お問い合わせ</p>
+</div>
+
+<main>
+  <section>
+    <h2>このサイトについて</h2>
+    <p class="text">Landscape Notes は、ランドスケープデザインを勉強する過程を記録するサイトです。Blog には勉強の進捗を、Gallery にはイラストと漫画を載せています。</p>
+    <p class="text">運営：Azalea72</p>
+  </section>
+
+  <section>
+    <h2>漫画・イラスト掲載サイト</h2>
+    <div class="links">
+      <a class="card" href="https://rookie.shonenjump.com/users/14728546961183734555" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">📚</span>
+        <span><b>ジャンプルーキー</b><small>オリジナル漫画を掲載中</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://www.pixiv.net/users/105728284" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">🎨</span>
+        <span><b>Pixiv</b><small>二次創作はこちらに掲載</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sky">
+    <h2>SNS・その他</h2>
+    <div class="links">
+      <a class="card" href="https://bsky.app/profile/azaleaazalea88.bsky.social" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">🦋</span>
+        <span><b>Bluesky</b><small>近況・作品のお知らせ</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://www.youtube.com/@LilyPopins0512" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">🎬</span>
+        <span><b>YouTube（リリポピ）</b><small>動画チャンネル</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://lilipopi.github.io/lilypopins/" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">🌸</span>
+        <span><b>リリポピのホームページ</b><small>別サイト</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Azalea72のホームページ</h2>
+    <div class="links">
+      <a class="card" href="https://azaleacreativeroom888.github.io/storyreviewazalea/" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">📖</span>
+        <span><b>書評サイト</b><small>本・アニメ・映画・ゲーム・小説の備忘録</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://azaleacreativeroom888.github.io/fan-english/" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">🍔</span>
+        <span><b>英語サイト（English Site）</b><small>英語話者と英語学習者に向けたサイト</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://azaleacreativeroom888.github.io/fan-watercolor/" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">☁️</span>
+        <span><b>水彩画サイト</b><small>水彩画掲載</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sky">
+    <h2>お問い合わせフォーム</h2>
+    <div class="form">
+      <p class="intro">ご質問・ご感想などはこちらからどうぞ。Gmailで受け取り、返信いたします。</p>
+
+      <div data-fs-success class="ok" style="display:none;" role="status">メッセージを送信しました。ありがとうございます！</div>
+      <div data-fs-error class="ng" style="display:none;" role="alert"></div>
+
+      <form id="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+        <div class="field">
+          <label for="name">お名前</label>
+          <input type="text" id="name" name="name" placeholder="お名前">
+        </div>
+        <div class="field">
+          <label for="email">メールアドレス <span class="req">*</span></label>
+          <input type="email" id="email" name="email" data-fs-field placeholder="example@email.com" required>
+          <span data-fs-error="email" class="err"></span>
+        </div>
+        <div class="field">
+          <label for="message">メッセージ <span class="req">*</span></label>
+          <textarea id="message" name="message" data-fs-field placeholder="メッセージを入力してください" required></textarea>
+          <span data-fs-error="message" class="err"></span>
+        </div>
+        <button class="send" type="submit" data-fs-submit-btn>📮 送信する</button>
+      </form>
+    </div>
+  </section>
+
+  <a class="back" href="index.html">← トップページに戻る</a>
+</main>
+
+<footer>
+  <p>当サイトに掲載されている画像・文章・作品について、AI学習への利用、トレース、無断転載、二次利用を禁止します。</p>
+  <p>Please refrain from using any images, text, or works on this website for AI training, tracing, unauthorized reproduction, or secondary use.</p>
+</footer>
+
+<script>
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#contact-form', formId: 'maqvpvoz' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+</body>
+</html>
